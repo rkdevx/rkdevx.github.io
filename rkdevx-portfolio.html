@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Radhakrishan — Python Backend & AI Engineer</title>
+<meta name="description" content="Portfolio of Radhakrishan, a Python backend and AI engineer based in Pune, India. RAG systems, APIs, and a DNA storage simulator." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f3f5f7; --panel:#ffffff; --panel2:#e9edf1; --ink:#10161d; --muted:#4d5a68;
+    --line:#d5dce3; --accent:#0a7d4f; --accent-ink:#ffffff; --amber:#b25e09;
+    --term-bg:#0d141b; --term-ink:#c9e7d6; --term-dim:#7d93a5; --term-green:#3ddc97; --term-amber:#ffb454;
+    --chip:#e4ece8; --shadow:0 18px 40px rgba(16,30,45,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0f14; --panel:#111922; --panel2:#16212d; --ink:#e8eef4; --muted:#9db0c0;
+      --line:#22303f; --accent:#3ddc97; --accent-ink:#06231a; --amber:#ffb454;
+      --chip:#16281f; --shadow:0 18px 40px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+  a{color:var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+  .brand{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:1.02rem;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:40px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+  .nav-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;padding:10px 12px;border-radius:8px;display:inline-flex;align-items:center;min-height:40px}
+  .nav-links a:hover{color:var(--ink);background:var(--panel2)}
+
+  /* hero */
+  .hero{padding:56px 20px 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .status{display:inline-flex;align-items:center;gap:8px;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:500}
+  .status .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:18px 0 6px;letter-spacing:-.02em;font-weight:700}
+  .role{font-size:clamp(1.15rem,2.6vw,1.5rem);color:var(--muted);margin:0 0 16px;font-weight:500}
+  .role strong{color:var(--accent);font-weight:600}
+  .lede{font-size:1.06rem;color:var(--muted);max-width:56ch;margin:0 0 26px}
+  .lede b{color:var(--ink);font-weight:600}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:.98rem;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel);transition:transform .15s ease,border-color .15s ease}
+  .btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px}
+  .hero-meta div{min-width:0}
+  .hero-meta .num{font-family:"JetBrains Mono",monospace;font-size:1.45rem;font-weight:700;line-height:1.1}
+  .hero-meta .lab{font-size:.82rem;color:var(--muted)}
+
+  /* terminal */
+  .term{background:var(--term-bg);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;border:1px solid #22303f}
+  .term-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid #1d2a37}
+  .term-bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .term-bar i:nth-child(1){background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+  .term-bar span{margin-left:8px;color:var(--term-dim);font-family:"JetBrains Mono",monospace;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .term-body{padding:18px 18px 20px;font-family:"JetBrains Mono",monospace;font-size:.88rem;line-height:1.75;color:var(--term-ink);min-height:264px;white-space:pre-wrap;word-break:break-word}
+  .term-body .p{color:var(--term-green)}
+  .term-body .d{color:var(--term-dim)}
+  .term-body .a{color:var(--term-amber)}
+  .cursor{display:inline-block;width:8px;height:1.05em;background:var(--term-green);vertical-align:text-bottom;animation:blink 1.05s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  section{padding:44px 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(1.5rem,3.4vw,2rem);margin:0;letter-spacing:-.01em}
+  .sec-head .path{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:.88rem}
+
+  /* experience */
+  .xp{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+  .xp-row{display:grid;grid-template-columns:230px 1fr;gap:20px;padding:22px 24px}
+  .xp-row + .xp-row{border-top:1px solid var(--line)}
+  .xp-co{font-weight:700;font-size:1.08rem}
+  .xp-when{color:var(--muted);font-size:.88rem;font-family:"JetBrains Mono",monospace;margin-top:2px}
+  .xp-role{font-weight:600;color:var(--accent)}
+  .xp-row p{margin:6px 0 0;color:var(--muted);max-width:64ch}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+  .card.feature{grid-column:1/-1}
+  .card h3{margin:0;font-size:1.25rem}
+  .card p{margin:0;color:var(--muted)}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:.76rem;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+  .card .go{margin-top:auto;padding-top:8px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+  .versions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+  .ver{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .ver b{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--accent)}
+  .ver span{display:block;font-size:.85rem;color:var(--muted);margin-top:3px;line-height:1.45}
+
+  /* dna demo */
+  .demo{margin-top:8px;background:var(--term-bg);border:1px solid #22303f;border-radius:12px;padding:18px}
+  .demo label{display:block;color:var(--term-dim);font-family:"JetBrains Mono",monospace;font-size:.8rem;margin-bottom:8px}
+  .demo-row{display:flex;gap:10px;flex-wrap:wrap}
+  .demo input{flex:1 1 220px;min-height:46px;border-radius:9px;border:1px solid #2b3d4f;background:#0a1118;color:var(--term-ink);padding:10px 14px;font-family:"JetBrains Mono",monospace;font-size:.95rem;min-width:0}
+  .demo input:focus{outline:2px solid var(--term-green);outline-offset:1px}
+  .demo button{min-height:46px;padding:10px 18px;border-radius:9px;border:0;background:var(--term-green);color:#06231a;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit}
+  .dna-out{margin-top:14px;font-family:"JetBrains Mono",monospace;font-size:.92rem;line-height:1.9;word-break:break-all;color:var(--term-ink);min-height:1.9em}
+  .dna-out .bA{color:#3ddc97}.dna-out .bC{color:#58b7ff}.dna-out .bG{color:#ffb454}.dna-out .bT{color:#ff7ab6}
+  .demo .note{color:var(--term-dim);font-size:.8rem;margin:10px 0 0;font-family:"JetBrains Mono",monospace}
+
+  /* skills + facts */
+  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+  .skill-groups{display:grid;gap:16px}
+  .skill-groups h3,.facts h3{margin:0 0 8px;font-size:1rem}
+  .facts ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .facts li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.96rem}
+  .facts li:last-child{border-bottom:0}
+  .facts li span:first-child{color:var(--muted)}
+  .facts li span:last-child{font-weight:600;text-align:right}
+
+  /* contact */
+  .contact{background:var(--term-bg);border-radius:16px;padding:36px 30px;color:var(--term-ink);border:1px solid #22303f}
+  .contact h2{margin:0 0 8px;font-size:clamp(1.6rem,3.6vw,2.2rem);color:#fff}
+  .contact p{margin:0 0 22px;color:var(--term-dim);max-width:60ch}
+  .contact .btn{background:transparent;color:var(--term-ink);border-color:#2b3d4f}
+  .contact .btn.primary{background:var(--term-green);color:#06231a;border-color:var(--term-green)}
+  footer{padding:30px 20px 42px;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer .mono{font-size:.84rem}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;padding-top:38px;gap:30px}
+    .proj-grid,.split{grid-template-columns:1fr}
+    .versions{grid-template-columns:1fr 1fr}
+    .xp-row{grid-template-columns:1fr;gap:6px}
+    .nav-links a{padding:10px 8px;font-size:.88rem}
+  }
+  @media (max-width:460px){
+    .versions{grid-template-columns:1fr}
+    .hero-meta{gap:18px}
+    .contact{padding:28px 20px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>rkdevx<span style="color:var(--muted);font-weight:400">.xyz</span></a>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero" id="top">
+  <div>
+    <span class="status"><span class="pulse" aria-hidden="true"></span>Open to backend &amp; AI roles with visa sponsorship + relocation</span>
+    <h1>Radhakrishan</h1>
+    <p class="role"><strong>Python Backend &amp; AI Engineer</strong> · Pune, India</p>
+    <p class="lede">I build the backend systems behind AI products — <b>RAG chatbots, retrieval pipelines and the APIs that serve models in production</b>. Five-plus years across NielsenIQ, PhonePe and TCS, and a side obsession with storing data in DNA.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#projects">See my work</a>
+      <a class="btn" href="https://x.com/rkdevx" target="_blank" rel="noopener">𝕏&nbsp; @rkdevx</a>
+    </div>
+    <div class="hero-meta">
+      <div><div class="num">5+ yrs</div><div class="lab">Python engineering</div></div>
+      <div><div class="num">3</div><div class="lab">Companies shipped at</div></div>
+      <div><div class="num">PTE 87</div><div class="lab">English, Academic</div></div>
+      <div><div class="num">A2</div><div class="lab">German, in progress</div></div>
+    </div>
+  </div>
+
+  <div class="term" aria-label="Terminal introduction">
+    <div class="term-bar"><i></i><i></i><i></i><span>rkdevx@rkdevx.xyz — zsh</span></div>
+    <div class="term-body" id="termBody"><span class="p">$</span> whoami
+radhakrishan — python backend &amp; ai engineer
+
+<span class="p">$</span> cat stack.txt
+python · backend apis · rag · pgvector
+azure · litellm · postgres
+
+<span class="p">$</span> ./deploy rkdevx.xyz
+<span class="a">▸</span> live from pune, india
+<span class="a">▸</span> next deploy target: germany, 2027
+<span class="d"># currently learning deutsch (A2) for it</span>
+<span class="p">$</span> <span class="cursor" aria-hidden="true"></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="experience">
+    <div class="sec-head"><h2>Experience</h2><span class="path">~/career</span></div>
+    <div class="xp">
+      <div class="xp-row">
+        <div><div class="xp-co">NielsenIQ</div><div class="xp-when">current</div></div>
+        <div>
+          <div class="xp-role">Software Engineer II</div>
+          <p>Building RAG chatbots and AI features on Python services — vector retrieval with pgvector, model access through LiteLLM, deployed on Azure. Day to day: designing the APIs and pipelines that put models in front of real users reliably.</p>
+        </div>
+      </div>
+      <div class="xp-row">
+        <div><div class="xp-co">PhonePe</div><div class="xp-when">previously</div></div>
+        <div>
+          <div class="xp-role">Software Engineer</div>
+          <p>Backend engineering at fintech scale — high-traffic Python services where correctness and uptime are non-negotiable.</p>
+        </div>
+      </div>
+      <div class="xp-row">
+        <div><div class="xp-co">TCS</div><div class="xp-when">earlier</div></div>
+        <div>
+          <div class="xp-role">Software Engineer</div>
+          <p>Where the production habits were built: shipping, debugging and owning Python systems for enterprise clients.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><h2>Projects</h2><span class="path">~/builds</span></div>
+    <div class="proj-grid">
+
+      <article class="card feature">
+        <h3>DNA Storage Simulator</h3>
+        <p>What if files were stored as DNA strands instead of bits? This simulator encodes data into synthetic DNA sequences and stress-tests recovery against real-world errors — substitutions, insertions and deletions. Each version got leaner and tougher:</p>
+        <div class="versions">
+          <div class="ver"><b>v1</b><span>Basic codec — text ⇄ DNA bases</span></div>
+          <div class="ver"><b>v2</b><span>Reed–Solomon error correction, 3× overhead</span></div>
+          <div class="ver"><b>v3</b><span>Indel handling + constrained coding, 2.62×, 100% recovery at 5% indels</span></div>
+          <div class="ver"><b>v4</b><span>Blockchain hash register + unlabeled clustering, 1.88×, 100% at 5% combined errors</span></div>
+        </div>
+        <div class="demo">
+          <label for="dnaInput">$ encode --to-dna &nbsp;(try it — type anything)</label>
+          <div class="demo-row">
+            <input id="dnaInput" type="text" value="Hello, Germany!" maxlength="60" autocomplete="off" />
+            <button type="button" id="dnaBtn">Encode</button>
+          </div>
+          <div class="dna-out" id="dnaOut" aria-live="polite"></div>
+          <p class="note" id="dnaNote"></p>
+        </div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Reed–Solomon</span><span class="tag">Error correction</span><span class="tag">Simulation</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Deutsch A2 Study App</h3>
+        <p>A chapter-by-chapter German grammar study app I built for my own A2 preparation — because the best way to learn a language (and a framework) is to build the tool you wish existed.</p>
+        <div class="tags"><span class="tag">Web</span><span class="tag">German A2</span><span class="tag">Self-built</span></div>
+        <a class="go" href="https://rkdevx.github.io/deutsch-a2" target="_blank" rel="noopener">Open the app →</a>
+      </article>
+
+      <article class="card">
+        <h3>RAG Chatbots in Production</h3>
+        <p>Retrieval-augmented chatbots at NielsenIQ: document ingestion, embeddings in pgvector, grounded answers served through Python APIs, model routing via LiteLLM on Azure.</p>
+        <div class="tags"><span class="tag">RAG</span><span class="tag">pgvector</span><span class="tag">LiteLLM</span><span class="tag">Azure</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><h2>Skills &amp; background</h2><span class="path">~/about</span></div>
+    <div class="split">
+      <div class="card skill-groups">
+        <div>
+          <h3>Backend</h3>
+          <div class="tags"><span class="tag">Python</span><span class="tag">REST APIs</span><span class="tag">PostgreSQL</span><span class="tag">System design</span></div>
+        </div>
+        <div>
+          <h3>AI engineering</h3>
+          <div class="tags"><span class="tag">RAG pipelines</span><span class="tag">pgvector</span><span class="tag">Embeddings</span><span class="tag">LiteLLM</span><span class="tag">Model serving via APIs</span></div>
+        </div>
+        <div>
+          <h3>Cloud &amp; tools</h3>
+          <div class="tags"><span class="tag">Azure</span><span class="tag">Git</span><span class="tag">Linux</span></div>
+        </div>
+        <p style="margin:0;color:var(--muted)">Honest version: I engineer the systems around models — retrieval, serving, reliability — rather than training models day to day. That is exactly where production AI succeeds or fails.</p>
+      </div>
+
+      <div class="card facts">
+        <h3>The facts</h3>
+        <ul>
+          <li><span>Based in</span><span>Pune, India</span></li>
+          <li><span>Education</span><span>MCA · BCA</span></li>
+          <li><span>English</span><span>PTE Academic 87</span></li>
+          <li><span>German</span><span>A1 done · A2 in progress</span></li>
+          <li><span>Hindi</span><span>Native</span></li>
+          <li><span>2027 goal</span><span>Engineering role in Germany</span></li>
+          <li><span>Off-screen</span><span>Guitar · Hindi/Urdu poetry · Hunter 350</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h2>Let&rsquo;s build something.</h2>
+      <p>Hiring for a Python backend or AI engineering role — especially one with relocation and visa sponsorship? My DMs are open. I reply fastest on X.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://x.com/rkdevx" target="_blank" rel="noopener">Message @rkdevx on 𝕏</a>
+        <a class="btn" href="#projects">Revisit the DNA demo</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Radhakrishan</span>
+  <span class="mono">rkdevx.xyz — live on the internet, finally.</span>
+</footer>
+
+<script>
+(function(){
+  var input=document.getElementById('dnaInput');
+  var out=document.getElementById('dnaOut');
+  var note=document.getElementById('dnaNote');
+  var btn=document.getElementById('dnaBtn');
+  var map=['A','C','G','T'];
+  function encode(){
+    var text=input.value||'';
+    if(!text){out.textContent='';note.textContent='Type something above and hit Encode.';return;}
+    var bytes=new TextEncoder().encode(text);
+    var html='',bases=0;
+    for(var i=0;i<bytes.length;i++){
+      var b=bytes[i];
+      for(var s=6;s>=0;s-=2){
+        var base=map[(b>>s)&3];
+        html+='<span class="b'+base+'">'+base+'</span>';
+        bases++;
+        if(bases%40===0)html+='<br>';
+        else if(bases%10===0)html+=' ';
+      }
+    }
+    out.innerHTML=html;
+    note.textContent=bytes.length+' bytes → '+bases+' bases · 2 bits per base · the simulator adds error correction on top of this.';
+  }
+  btn.addEventListener('click',encode);
+  input.addEventListener('keydown',function(e){if(e.key==='Enter')encode();});
+  encode();
+})();
+</script>
+</body>
+</html>
