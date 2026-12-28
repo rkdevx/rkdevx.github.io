@@ -234,13 +234,7 @@ azure · litellm · postgres
 
       <article class="card feature">
         <h3>DNA Storage Simulator</h3>
-        <p>What if files were stored as DNA strands instead of bits? This simulator encodes data into synthetic DNA sequences and stress-tests recovery against real-world errors — substitutions, insertions and deletions. Each version got leaner and tougher:</p>
-        <div class="versions">
-          <div class="ver"><b>v1</b><span>Basic codec — text ⇄ DNA bases</span></div>
-          <div class="ver"><b>v2</b><span>Reed–Solomon error correction, 3× overhead</span></div>
-          <div class="ver"><b>v3</b><span>Indel handling + constrained coding, 2.62×, 100% recovery at 5% indels</span></div>
-          <div class="ver"><b>v4</b><span>Blockchain hash register + unlabeled clustering, 1.88×, 100% at 5% combined errors</span></div>
-        </div>
+        <p>What if files were stored as DNA strands instead of bits? This simulator encodes data into synthetic DNA sequences and stress-tests recovery against substitutions, insertions and deletions — with error correction, constrained coding and honest benchmarks for where it still fails.</p>
         <div class="demo">
           <label for="dnaInput">$ encode --to-dna &nbsp;(try it — type anything)</label>
           <div class="demo-row">
@@ -250,9 +244,24 @@ azure · litellm · postgres
           <div class="dna-out" id="dnaOut" aria-live="polite"></div>
           <p class="note" id="dnaNote"></p>
         </div>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Reed–Solomon</span><span class="tag">Error correction</span><span class="tag">Simulation</span></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Error correction</span><span class="tag">Simulation</span></div>
+        <a class="go" href="https://github.com/rkdevx/dna-storage-simulator" target="_blank" rel="noopener">View on GitHub →</a>
       </article>
 
+      <article class="card">
+        <h3>VanishText</h3>
+        <p>One-time encrypted text sharing. Write a secret, get one link, it opens exactly once and then it's gone. Encrypted in the browser (AES-256-GCM), key stays in the link fragment, free, no sign-up.</p>
+        <div class="tags"><span class="tag">AES-256-GCM</span><span class="tag">Privacy</span><span class="tag">Web</span></div>
+        <a class="go" href="https://vanishtext.vercel.app" target="_blank" rel="noopener">Open VanishText →</a>
+        <a class="go" href="https://github.com/rkdevx/vanishtext" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="card">
+        <h3>Image Size Reducer</h3>
+        <p>Need a photo under a target size for a form? Pick the target (KB/MB) and output format — it finds the best quality that fits under the target, never over. Free, no sign-up, nothing uploaded.</p>
+        <div class="tags"><span class="tag">Image compression</span><span class="tag">Privacy</span><span class="tag">Web</span></div>
+        <a class="go" href="https://rkdevx.xyz/image-size-reducer/" target="_blank" rel="noopener">Open Image Size Reducer →</a>
+        <a class="go" href="https://github.com/rkdevx/image-size-reducer" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
       <article class="card">
         <h3>Deutsch A2 Study App</h3>
         <p>A chapter-by-chapter German grammar study app I built for my own A2 preparation — because the best way to learn a language (and a framework) is to build the tool you wish existed.</p>
